@@ -1,0 +1,17 @@
+# jadaun only discovers and installs these apps; routing lives in config/urls.py.
+modules:
+  core:
+    allowed: []
+    default: "v1"
+  questions:
+    allowed: []
+    default: "v1"
+  exams:
+    allowed: []
+    default: "v1"
+  attempts:
+    allowed: []
+    default: "v1"
+  web:
+    allowed: []
+    default: "v1"
