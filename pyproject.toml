@@ -1,0 +1,27 @@
+[project]
+name = "exam-nexus-server"
+version = "0.1.0"
+description = "HTTP server for exam app."
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0",
+    "django-cors-headers>=4.9.0",
+    "django-environ>=0.14.0",
+    "django-htmx>=1.29.0",
+    "django-vite>=3.2.0",
+    "jadaun",
+    "mysqlclient>=2.3.2",
+    "uuid7>=0.1.0",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-debug-toolbar>=8.0.0",
+    "django-extensions>=4.1",
+    "django-sslserver-v2>=1.1",
+    "django-types>=0.24.0",
+]
+
+[tool.uv.sources]
+jadaun = { path = "../jadaun", editable = true }
