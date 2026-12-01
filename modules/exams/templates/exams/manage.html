@@ -1,0 +1,32 @@
+{% extends "web/base.html" %}
+{% block title %}Manage exams · Exam Nexus{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight">Manage exams</h1>
+    <p class="mt-1 text-muted">Drafts stay hidden from students until you publish them.</p>
+  </div>
+  <a href="{% url 'exams:create' %}" class="btn-primary">Create exam</a>
+</div>
+
+<div class="card divide-y divide-line overflow-hidden">
+  {% for e in exams %}
+    <div class="flex flex-wrap items-center justify-between gap-4 p-5">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="font-semibold">{{ e.title }}</h2>
+          {% if e.is_published %}<span class="badge-ok">Published</span>{% else %}<span class="badge-muted">Draft</span>{% endif %}
+        </div>
+        <p class="mt-1 text-sm text-muted">{{ e.start_at|date:"d F Y, H:i" }} to {{ e.end_at|date:"d F Y, H:i" }} · {{ e.duration_minutes }} min</p>
+      </div>
+      {% if not e.is_published %}
+        <form method="post" action="{% url 'exams:publish' e.pk %}">{% csrf_token %}
+          <button class="btn-soft">Publish</button>
+        </form>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="p-12 text-center text-muted">No exams yet. Create your first one.</p>
+  {% endfor %}
+</div>
+{% endblock %}

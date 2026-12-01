@@ -1,0 +1,18 @@
+<div>
+  <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-medium text-fg">{{ field.label }}</label>
+  {% if field.widget_type == "checkboxselectmultiple" %}
+    <div class="grid gap-2 sm:grid-cols-2">
+      {% for opt in field %}
+        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-3 text-sm hover:bg-surface-2 has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
+          <span class="mt-0.5">{{ opt.tag }}</span><span>{{ opt.choice_label }}</span>
+        </label>
+      {% empty %}
+        <p class="text-sm text-muted sm:col-span-2">No questions yet. Add some under Questions first.</p>
+      {% endfor %}
+    </div>
+  {% else %}
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<p class="mt-1.5 text-xs text-muted">{{ field.help_text }}</p>{% endif %}
+  {% for e in field.errors %}<p class="mt-1.5 text-sm text-bad-ink">{{ e }}</p>{% endfor %}
+</div>

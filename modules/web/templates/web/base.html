@@ -1,0 +1,55 @@
+{% load django_vite %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Exam Nexus{% endblock %}</title>
+  {# Runs before first paint so the page never flashes the wrong theme. The toggle itself lives in client/src/theme.ts. #}
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+  {% vite_hmr_client %}
+  {% vite_asset 'src/main.ts' %}
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+      <nav class="flex items-center gap-1 text-sm font-medium">
+        <a href="{% url 'exams:available' %}" class="mr-4 flex items-center gap-2.5 text-base font-bold tracking-tight text-fg">
+          <span class="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white shadow-sm">N</span>
+          <span class="hidden sm:inline">Exam Nexus</span>
+        </a>
+        {% if user.is_authenticated %}
+          {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
+            <a href="{% url 'exams:available' %}" class="rounded-lg px-3 py-1.5 {% if ns == 'exams' and name == 'available' or ns == 'attempts' %}bg-brand-soft text-brand-ink{% else %}text-muted hover:bg-surface-2 hover:text-fg{% endif %}">My exams</a>
+            {% if can_author %}
+              <a href="{% url 'questions:list' %}" class="rounded-lg px-3 py-1.5 {% if ns == 'questions' %}bg-brand-soft text-brand-ink{% else %}text-muted hover:bg-surface-2 hover:text-fg{% endif %}">Questions</a>
+              <a href="{% url 'exams:manage' %}" class="rounded-lg px-3 py-1.5 {% if ns == 'exams' and name != 'available' %}bg-brand-soft text-brand-ink{% else %}text-muted hover:bg-surface-2 hover:text-fg{% endif %}">Manage exams</a>
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+      </nav>
+
+      <div class="flex items-center gap-2 text-sm">
+        <button type="button" data-theme-toggle aria-label="Toggle light and dark theme"
+                class="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted hover:bg-surface-2 hover:text-fg">
+          <svg class="hidden h-[18px] w-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="h-[18px] w-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'web:logout' %}" class="flex items-center gap-3">
+            {% csrf_token %}
+            <span class="hidden max-w-[12rem] truncate text-muted md:inline">{{ user.email }}</span>
+            <button class="btn-secondary !py-1.5">Log out</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+    {% for m in messages %}
+      <div class="mb-5 rounded-xl border px-4 py-3 text-sm {% if m.tags == 'error' %}border-bad-line bg-bad-soft text-bad-ink{% else %}border-ok-line bg-ok-soft text-ok-ink{% endif %}">{{ m }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

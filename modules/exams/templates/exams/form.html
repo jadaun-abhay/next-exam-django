@@ -1,0 +1,39 @@
+{% extends "web/base.html" %}
+{% block title %}New exam · Exam Nexus{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <h1 class="text-3xl font-bold tracking-tight">New exam</h1>
+  <p class="mb-8 mt-1 text-muted">Saved as a draft. Publish it from Manage exams when ready.</p>
+
+  <form method="post" class="card space-y-8 p-6 sm:p-8">
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="rounded-lg border border-bad-line bg-bad-soft px-3 py-2 text-sm text-bad-ink">{{ e }}</p>{% endfor %}
+
+    <section class="grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">{% include "web/_field.html" with field=form.title %}</div>
+      {% include "web/_field.html" with field=form.subject %}
+      {% include "web/_field.html" with field=form.duration_minutes %}
+      {% include "web/_field.html" with field=form.start_at %}
+      {% include "web/_field.html" with field=form.end_at %}
+      {% include "web/_field.html" with field=form.negative_ratio %}
+    </section>
+
+    <fieldset>
+      <legend class="text-sm font-semibold">Who can take it</legend>
+      <p class="mb-3 text-sm text-muted">Leave blank to open it to everyone in your college.</p>
+      <div class="grid gap-5 sm:grid-cols-3">
+        {% include "web/_field.html" with field=form.course %}
+        {% include "web/_field.html" with field=form.department %}
+        {% include "web/_field.html" with field=form.year %}
+      </div>
+    </fieldset>
+
+    {% include "web/_field.html" with field=form.questions %}
+
+    <div class="flex justify-end gap-3 border-t border-line pt-6">
+      <a href="{% url 'exams:manage' %}" class="btn-secondary">Cancel</a>
+      <button class="btn-primary">Save draft</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

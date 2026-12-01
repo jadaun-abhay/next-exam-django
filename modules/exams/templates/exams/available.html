@@ -1,0 +1,43 @@
+{% extends "web/base.html" %}
+{% block title %}My exams · Exam Nexus{% endblock %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight">My exams</h1>
+  <p class="mt-1 text-muted">Exams open to you. Your answers save automatically while you work.</p>
+</div>
+
+<div class="grid gap-5 sm:grid-cols-2">
+  {% for row in rows %}
+    <div class="card flex flex-col justify-between p-6 transition-shadow hover:shadow-md">
+      <div>
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-lg font-semibold leading-snug">{{ row.exam.title }}</h2>
+          {% if row.attempt.submitted_at %}
+            <span class="badge-ok shrink-0">Completed</span>
+          {% elif row.attempt %}
+            <span class="badge-warn shrink-0">In progress</span>
+          {% endif %}
+        </div>
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+          <dt class="text-muted">Duration</dt><dd class="font-medium">{{ row.exam.duration_minutes }} minutes</dd>
+          <dt class="text-muted">Opens</dt><dd class="font-medium">{{ row.exam.start_at|date:"d F Y, H:i" }}</dd>
+          <dt class="text-muted">Closes</dt><dd class="font-medium">{{ row.exam.end_at|date:"d F Y, H:i" }}</dd>
+        </dl>
+      </div>
+      <div class="mt-6">
+        {% if row.attempt.submitted_at %}
+          <a href="{% url 'attempts:detail' row.attempt.pk %}" class="btn-secondary w-full">View result</a>
+        {% elif row.attempt %}
+          <a href="{% url 'attempts:detail' row.attempt.pk %}" class="btn-primary w-full">Resume exam</a>
+        {% else %}
+          <form method="post" action="{% url 'attempts:start' row.exam.pk %}">{% csrf_token %}
+            <button class="btn-primary w-full">Start exam</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="card border-dashed p-12 text-center text-muted sm:col-span-2">No exams are available right now.</div>
+  {% endfor %}
+</div>
+{% endblock %}

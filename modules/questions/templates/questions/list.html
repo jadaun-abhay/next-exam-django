@@ -1,0 +1,32 @@
+{% extends "web/base.html" %}
+{% block title %}Question bank · Exam Nexus{% endblock %}
+{% block content %}
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight">Question bank</h1>
+    <p class="mt-1 text-muted">Reusable across exams. Green options are the correct answers.</p>
+  </div>
+  <a href="{% url 'questions:create' %}" class="btn-primary">Add question</a>
+</div>
+
+<div class="space-y-4">
+  {% for q in questions %}
+    <div class="card p-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <h2 class="font-semibold leading-snug">{{ q.text }}</h2>
+        <div class="flex shrink-0 gap-2">
+          <span class="badge-muted">{{ q.get_kind_display }}</span>
+          <span class="badge-brand">{{ q.marks }} marks</span>
+        </div>
+      </div>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        {% for o in q.options.all %}
+          <li class="rounded-lg border px-3 py-2 text-sm {% if o.is_correct %}border-ok-line bg-ok-soft text-ok-ink{% else %}border-line text-muted{% endif %}">{{ o.text }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% empty %}
+    <div class="card border-dashed p-12 text-center text-muted">No questions yet. Add your first one.</div>
+  {% endfor %}
+</div>
+{% endblock %}
