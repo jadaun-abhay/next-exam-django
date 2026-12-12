@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Tailwind only generates the classes it finds in these files, so point it at the Django templates. */
+@source "../../../modules";
+
+/* Dark mode is switched by a `dark` class on <html> (see theme.ts), not only by the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Templates use meaningful names (bg-surface, text-muted, bg-ok-soft ...)
+ * and the values below change with the theme, so pages need almost no `dark:` classes.
+ */
+:root {
+  color-scheme: light;
+  --page: #f4f5fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f9;
+  --line: #e2e6f0;
+  --fg: #0f172a;
+  --muted: #5a647b;
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-soft: #eceeff;
+  --brand-ink: #3730a3;
+  --ok-soft: #e7f8ee;
+  --ok-line: #7fd6a2;
+  --ok-ink: #12663a;
+  --bad-soft: #fdeaea;
+  --bad-line: #f0a3a3;
+  --bad-ink: #9f1f1f;
+  --warn-soft: #fff3d6;
+  --warn-ink: #85560a;
+  --ring: #c3cbff;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #080c18;
+  --surface: #111729;
+  --surface-2: #1a2238;
+  --line: #263049;
+  --fg: #e7ebf6;
+  --muted: #98a3bd;
+  --brand: #6366f1;
+  --brand-hover: #7b7ef5;
+  --brand-soft: #1c2150;
+  --brand-ink: #b7bbff;
+  --ok-soft: #0e2a1c;
+  --ok-line: #1f7a48;
+  --ok-ink: #7be0a4;
+  --bad-soft: #2d1316;
+  --bad-line: #8c2b30;
+  --bad-ink: #ff9d9d;
+  --warn-soft: #2c2209;
+  --warn-ink: #f4c76b;
+  --ring: #3a3f93;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-line: var(--ok-line);
+  --color-ok-ink: var(--ok-ink);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-line: var(--bad-line);
+  --color-bad-ink: var(--bad-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-ring: var(--ring);
+}
+
+/* Small reusable pieces, so templates read as intent ("card", "btn-primary") instead of class soup. */
+@utility card {
+  @apply rounded-2xl border border-line bg-surface shadow-sm;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white shadow-sm hover:bg-brand-hover;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-fg hover:bg-surface-2;
+}
+@utility btn-soft {
+  @apply btn bg-brand-soft text-brand-ink hover:brightness-95;
+}
+@utility badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+@utility badge-muted {
+  @apply badge bg-surface-2 text-muted;
+}
+@utility badge-brand {
+  @apply badge bg-brand-soft text-brand-ink;
+}
+@utility badge-ok {
+  @apply badge bg-ok-soft text-ok-ink;
+}
+@utility badge-warn {
+  @apply badge bg-warn-soft text-warn-ink;
+}
+  /* Used by Django form widgets (see modules/core/forms.py). */
+@utility input {
+  @apply block w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg shadow-sm placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-ring;
+}
+@utility check {
+  @apply h-4 w-4 rounded border-line accent-brand;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-fg antialiased;
+  }
+}
