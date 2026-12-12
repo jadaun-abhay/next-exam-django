@@ -1,0 +1,36 @@
+{% extends "web/base.html" %}
+{% block title %}New question · Exam Nexus{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <h1 class="text-3xl font-bold tracking-tight">New question</h1>
+  <p class="mb-8 mt-1 text-muted">Single choice needs exactly one correct option; multiple choice needs at least one.</p>
+
+  <form method="post" class="card space-y-8 p-6 sm:p-8">
+    {% csrf_token %}
+    <section class="grid gap-5 sm:grid-cols-3">
+      <div class="sm:col-span-3">{% include "web/_field.html" with field=form.text %}</div>
+      {% include "web/_field.html" with field=form.kind %}
+      {% include "web/_field.html" with field=form.marks %}
+      {% include "web/_field.html" with field=form.subject %}
+      <div class="sm:col-span-3">{% include "web/_field.html" with field=form.explanation %}</div>
+    </section>
+
+    <fieldset class="space-y-3">
+      <legend class="text-sm font-semibold">Options</legend>
+      {{ formset.management_form }}
+      {% for e in formset.non_form_errors %}<p class="rounded-lg border border-bad-line bg-bad-soft px-3 py-2 text-sm text-bad-ink">{{ e }}</p>{% endfor %}
+      {% for f in formset %}
+        <div class="flex items-start gap-3">
+          <div class="flex-1">{{ f.text }}{% for e in f.text.errors %}<p class="mt-1.5 text-sm text-bad-ink">{{ e }}</p>{% endfor %}</div>
+          <label class="flex h-[38px] items-center gap-2 text-sm text-muted">{{ f.is_correct }} Correct</label>
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <div class="flex justify-end gap-3 border-t border-line pt-6">
+      <a href="{% url 'questions:list' %}" class="btn-secondary">Cancel</a>
+      <button class="btn-primary">Save question</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
